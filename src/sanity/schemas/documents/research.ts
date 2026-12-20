@@ -12,6 +12,7 @@ import {
   startDateField,
   tagListField,
   videosField,
+  withDefaultGroup,
 } from "../fields";
 
 export const research = defineType({
@@ -19,7 +20,7 @@ export const research = defineType({
   title: "Research",
   type: "document",
   groups: [...contentGroups, { name: "publication", title: "Publication" }],
-  fields: [
+  fields: withDefaultGroup([
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
     slugField(),
     defineField({
@@ -75,6 +76,6 @@ export const research = defineType({
     coverImageField,
     galleryField,
     videosField,
-  ],
+  ]),
   preview: { select: { title: "title", subtitle: "status", media: "coverImage" } },
 });

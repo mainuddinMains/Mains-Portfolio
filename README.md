@@ -32,6 +32,21 @@ npm run dev                  # http://localhost:3000
 **Without Sanity credentials** the site still runs and builds. It shows placeholder settings and
 empty sections, and `/studio` explains how to configure it.
 
+### GitHub Codespaces
+
+The dev container (`.devcontainer/`) uses the `javascript-node:5-24-bookworm` image, so Node 24
+matches `.nvmrc`. On creation, `.devcontainer/post-create.sh` checks the Node major version
+against `.nvmrc` and then runs `npm ci`.
+
+- If `node -v` does not print `v24.x`, or the creation log shows the Node mismatch error, run
+  **Codespaces: Rebuild Container** from the Command Palette. Codespaces created before a
+  dev container change keep their old container until rebuilt.
+- Provide Sanity values either as a `.env.local` inside the Codespace (gitignored) or as
+  Codespaces secrets (your GitHub Settings → Codespaces → Secrets, with access granted to this
+  repository). Restart `npm run dev` after changing them; a new secret needs a Codespace restart.
+- The Studio opens on the forwarded URL, `https://<codespace-name>-3000.app.github.dev`. Add that
+  exact origin to Sanity CORS origins with credentials (see below).
+
 ## Connecting Sanity
 
 1. Create a free project at <https://www.sanity.io/manage> (or run `npx sanity init` and
@@ -44,6 +59,8 @@ empty sections, and `/studio` explains how to configure it.
 3. Under **API → CORS origins**, add `http://localhost:3000` (and later your production URL)
    **with "Allow credentials" enabled**. Studio login needs this. You can also run
    `npx sanity cors add http://localhost:3000 --credentials`.
+   In a Codespace, also add its forwarded origin
+   (`https://<codespace-name>-3000.app.github.dev`).
 4. Restart `npm run dev` and open <http://localhost:3000/studio>. Log in with your Sanity account.
 5. Open **Site settings** first, fill in your name, headline and bio, and publish.
 
