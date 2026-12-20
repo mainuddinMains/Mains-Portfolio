@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, type UrlRule } from "sanity";
+import { defineArrayMember, defineField, type FieldDefinition, type UrlRule } from "sanity";
 
 /** Reusable field definitions shared by multiple document types. */
 
@@ -95,3 +95,12 @@ export const contentGroups = [
   { name: "content", title: "Content", default: true },
   { name: "media", title: "Media" },
 ];
+
+/**
+ * Puts every field without a group into `group` (default "content").
+ * Sanity opens a document on its default group and shows ungrouped fields only
+ * under "All fields", so without this the default tab renders an empty form.
+ */
+export function withDefaultGroup(fields: FieldDefinition[], group = "content"): FieldDefinition[] {
+  return fields.map((field) => (field.group ? field : { ...field, group }));
+}

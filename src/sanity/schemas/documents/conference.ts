@@ -8,6 +8,7 @@ import {
   slugField,
   startDateField,
   videosField,
+  withDefaultGroup,
 } from "../fields";
 
 export const conference = defineType({
@@ -15,7 +16,7 @@ export const conference = defineType({
   title: "Conference",
   type: "document",
   groups: contentGroups,
-  fields: [
+  fields: withDefaultGroup([
     defineField({
       name: "name",
       title: "Conference name",
@@ -53,7 +54,7 @@ export const conference = defineType({
     coverImageField,
     galleryField,
     videosField,
-  ],
+  ]),
   orderings: [
     { title: "Most recent", name: "startDesc", by: [{ field: "startDate", direction: "desc" }] },
   ],

@@ -11,6 +11,7 @@ import {
   startDateField,
   tagListField,
   videosField,
+  withDefaultGroup,
 } from "../fields";
 
 export const project = defineType({
@@ -18,7 +19,7 @@ export const project = defineType({
   title: "Project",
   type: "document",
   groups: contentGroups,
-  fields: [
+  fields: withDefaultGroup([
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
     slugField(),
     defineField({
@@ -38,7 +39,7 @@ export const project = defineType({
     coverImageField,
     galleryField,
     videosField,
-  ],
+  ]),
   orderings: [
     { title: "Newest", name: "startDesc", by: [{ field: "startDate", direction: "desc" }] },
     { title: "Manual order", name: "order", by: [{ field: "order", direction: "asc" }] },

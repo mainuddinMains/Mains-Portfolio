@@ -44,6 +44,28 @@ describe("Sanity schemas", () => {
     expect(fieldsOf("galleryImage").map((f) => f.name)).toEqual(["alt", "caption"]);
   });
 
+  // Sanity opens a document on its default group and shows fields without a
+  // group only under "All fields", so an ungrouped field makes the default tab
+  // render an empty form.
+  it("assigns every field of a grouped document to a declared group", () => {
+    type GroupedType = {
+      name: string;
+      groups?: { name: string }[];
+      fields?: { name: string; group?: string | string[] }[];
+    };
+    const problems = (schemaTypes as unknown as GroupedType[]).flatMap((type) => {
+      if (!type.groups?.length) return [];
+      const declared = new Set(type.groups.map((g) => g.name));
+      return (type.fields ?? [])
+        .filter((f) => {
+          const groups = f.group === undefined ? [] : [f.group].flat();
+          return groups.length === 0 || groups.some((g) => !declared.has(g));
+        })
+        .map((f) => `${type.name}.${f.name}`);
+    });
+    expect(problems).toEqual([]);
+  });
+
   it("treats site settings as a singleton", () => {
     expect(singletonTypes.has("siteSettings")).toBe(true);
   });
