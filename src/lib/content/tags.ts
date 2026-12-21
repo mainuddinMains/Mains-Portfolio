@@ -11,6 +11,9 @@ export const CONTENT_TYPES = [
   "skill",
   "education",
   "hobby",
+  "activity",
+  "communityRole",
+  "techNote",
 ] as const;
 
 export type ContentType = (typeof CONTENT_TYPES)[number];

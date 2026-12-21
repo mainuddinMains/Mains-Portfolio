@@ -2,11 +2,14 @@ import "server-only";
 import type { Education, Experience, Skill } from "@/domain/content";
 import { getSanityClient } from "@/sanity/lib/client";
 import {
+  mapActivity,
+  mapCommunityRole,
   mapConference,
   mapHobby,
   mapProject,
   mapResearch,
   mapSiteSettings,
+  mapTechNote,
   stripNulls,
 } from "@/sanity/lib/mappers";
 import * as q from "@/sanity/lib/queries";
@@ -61,5 +64,15 @@ export const sanityRepository: ContentRepository = {
   },
   async getHobbies() {
     return (await fetchList(q.hobbiesQuery)).map(mapHobby);
+  },
+
+  async getActivities() {
+    return (await fetchList(q.activitiesQuery)).map(mapActivity);
+  },
+  async getCommunityRoles() {
+    return (await fetchList(q.communityRolesQuery)).map(mapCommunityRole);
+  },
+  async getTechNotes() {
+    return (await fetchList(q.techNotesQuery)).map(mapTechNote);
   },
 };

@@ -1,15 +1,22 @@
 import type {
+  ActionLabels,
+  Activity,
+  ActivityKind,
+  CommunityRole,
   Conference,
   ExternalLink,
   GalleryImage,
   Hobby,
   ImageAsset,
   Project,
+  ProjectFocus,
   Research,
   SiteSettings,
+  TechNote,
   VideoEmbed,
 } from "@/domain/content";
 import { fallbackSiteSettings } from "@/lib/content/fallback-repository";
+import { defaultLabels } from "@/lib/content/labels";
 import { parseYouTubeId } from "@/lib/utils/youtube";
 
 /**
@@ -57,7 +64,65 @@ export function mapLinks(raw: RawLink[] | null | undefined): ExternalLink[] {
 const strings = (raw: (string | null)[] | null | undefined): string[] =>
   (raw ?? []).filter((s): s is string => Boolean(s));
 
+const FOCUS: ProjectFocus[] = ["swe", "ai", "rse"];
+const ACTIVITY_KINDS: ActivityKind[] = [
+  "workshop",
+  "meetup",
+  "conference",
+  "demo",
+  "community",
+  "other",
+];
+
 /* eslint-disable @typescript-eslint/no-explicit-any -- raw CMS payloads are untyped */
+
+export function mapLabels(raw: any): ActionLabels {
+  const out = { ...defaultLabels };
+  for (const key of Object.keys(defaultLabels) as (keyof ActionLabels)[]) {
+    const value = raw?.[key];
+    if (typeof value === "string" && value.trim()) out[key] = value.trim();
+  }
+  return out;
+}
+
+export function mapActivity(raw: any): Activity {
+  return {
+    id: raw.id,
+    kind: ACTIVITY_KINDS.includes(raw.kind) ? raw.kind : "other",
+    title: raw.title ?? "",
+    date: raw.date ?? "",
+    location: opt(raw.location),
+    post: raw.post ?? "",
+    link: opt(raw.link),
+    image: mapImage(raw.image),
+  };
+}
+
+export function mapCommunityRole(raw: any): CommunityRole {
+  return {
+    id: raw.id,
+    kind: raw.kind ?? "Community",
+    role: raw.role ?? "",
+    organization: raw.organization ?? "",
+    startDate: opt(raw.startDate),
+    endDate: opt(raw.endDate),
+    summary: opt(raw.summary),
+    impact: opt(raw.impact),
+  };
+}
+
+export function mapTechNote(raw: any): TechNote {
+  return {
+    id: raw.id,
+    source: raw.source ?? "",
+    title: raw.title ?? "",
+    date: raw.date ?? "",
+    summary: raw.summary ?? "",
+    take: raw.take ?? "",
+    url: opt(raw.url),
+    aiAssisted: raw.aiAssisted !== false,
+  };
+}
 
 function mapMedia(raw: any) {
   return {
@@ -73,6 +138,12 @@ export function mapProject(raw: any): Project {
     slug: raw.slug,
     title: raw.title ?? "Untitled project",
     summary: raw.summary ?? "",
+    role: opt(raw.role),
+    result: opt(raw.result),
+    focus: strings(raw.focus).filter((f): f is ProjectFocus => FOCUS.includes(f as ProjectFocus)),
+    liveDemoUrl: opt(raw.liveDemoUrl),
+    codeUrl: opt(raw.codeUrl),
+    coverAnimationUrl: opt(raw.coverAnimationUrl),
     body: opt(raw.body),
     techStack: strings(raw.techStack),
     links: mapLinks(raw.links),
@@ -145,6 +216,18 @@ export function mapSiteSettings(raw: any): SiteSettings {
     headline: raw.headline ?? fallbackSiteSettings.headline,
     bio: opt(raw.bio),
     location: opt(raw.location),
+    mapPoint:
+      typeof raw.mapPoint?.lat === "number" && typeof raw.mapPoint?.lng === "number"
+        ? { lat: raw.mapPoint.lat, lng: raw.mapPoint.lng }
+        : undefined,
+    openToWork: raw.openToWork
+      ? {
+          enabled: raw.openToWork.enabled !== false,
+          text: raw.openToWork.text ?? "",
+        }
+      : undefined,
+    heroProjectSlug: opt(raw.heroProjectSlug),
+    labels: mapLabels(raw.labels),
     avatar: mapImage(raw.avatar),
     resumeUrl: opt(raw.resumeUrl),
     social: {

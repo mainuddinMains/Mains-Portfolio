@@ -26,7 +26,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
           aria-label="Main"
           className="absolute inset-x-0 top-full border-b border-border bg-background shadow-sm"
         >
-          <ul className="mx-auto flex max-w-5xl flex-col px-4 py-2">
+          <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2">
             {items.map((item) => (
               <li key={item.href}>
                 <Link

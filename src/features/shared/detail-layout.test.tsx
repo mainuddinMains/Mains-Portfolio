@@ -85,6 +85,7 @@ describe("list empty states", () => {
       techStack: [],
       links: [],
       featured: false,
+      focus: [],
     };
     const conference: Conference = {
       id: "c1",

@@ -1,4 +1,6 @@
 import type {
+  Activity,
+  CommunityRole,
   Conference,
   Education,
   Experience,
@@ -7,6 +9,7 @@ import type {
   Research,
   SiteSettings,
   Skill,
+  TechNote,
 } from "@/domain/content";
 
 /**
@@ -30,4 +33,9 @@ export interface ContentRepository {
   getSkills(): Promise<Skill[]>;
   getEducation(): Promise<Education[]>;
   getHobbies(): Promise<Hobby[]>;
+
+  getActivities(): Promise<Activity[]>;
+  getCommunityRoles(): Promise<CommunityRole[]>;
+  /** Published notes only; drafts without the owner's take never appear. */
+  getTechNotes(): Promise<TechNote[]>;
 }

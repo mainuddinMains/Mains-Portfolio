@@ -9,6 +9,7 @@ export const siteSettings = defineType({
   groups: [
     { name: "profile", title: "Profile", default: true },
     { name: "social", title: "Social" },
+    { name: "buttons", title: "Button labels" },
     { name: "seo", title: "SEO" },
   ],
   fields: [
@@ -27,7 +28,51 @@ export const siteSettings = defineType({
       description: "Short tagline shown on the homepage.",
     }),
     defineField({ name: "bio", title: "Short bio", type: "text", rows: 4, group: "profile" }),
-    defineField({ name: "location", title: "Location", type: "string", group: "profile" }),
+    defineField({
+      name: "openToWork",
+      title: "Open to work badge",
+      type: "object",
+      group: "profile",
+      fields: [
+        defineField({
+          name: "enabled",
+          title: "Show the badge",
+          type: "boolean",
+          initialValue: true,
+        }),
+        defineField({
+          name: "text",
+          title: "Badge text",
+          type: "string",
+          initialValue: "Open to internships & full-time roles · from June 2027",
+        }),
+      ],
+    }),
+    defineField({
+      name: "location",
+      title: "Location",
+      type: "string",
+      group: "profile",
+      description: "City only, e.g. St. Louis, Missouri, United States. Shown on the map card.",
+    }),
+    defineField({
+      name: "mapPoint",
+      title: "Map position",
+      type: "object",
+      group: "profile",
+      description: "Rough coordinates of your city for the map (look them up on any map site).",
+      fields: [
+        defineField({ name: "lat", title: "Latitude", type: "number" }),
+        defineField({ name: "lng", title: "Longitude", type: "number" }),
+      ],
+    }),
+    defineField({
+      name: "heroProject",
+      title: "Project the header animation links to",
+      type: "reference",
+      to: [{ type: "project" }],
+      group: "profile",
+    }),
     defineField({ name: "avatar", title: "Avatar", type: "accessibleImage", group: "profile" }),
     defineField({ name: "resume", title: "Résumé (PDF)", type: "file", group: "profile" }),
     defineField({
@@ -62,6 +107,24 @@ export const siteSettings = defineType({
         }),
         defineField({ name: "email", title: "Email", type: "email" }),
       ],
+    }),
+    defineField({
+      name: "labels",
+      title: "Button labels",
+      type: "object",
+      group: "buttons",
+      description: "Leave a field empty to use the default label.",
+      fields: [
+        ["liveDemo", "Live demo"],
+        ["caseStudy", "Case study"],
+        ["code", "Code"],
+        ["watchOnYouTube", "Watch on YouTube"],
+        ["resume", "Résumé"],
+        ["viewResume", "View résumé"],
+        ["downloadResume", "Download PDF"],
+      ].map(([name, label]) =>
+        defineField({ name, title: label, type: "string", placeholder: label }),
+      ),
     }),
     defineField({ name: "seoTitle", title: "SEO title", type: "string", group: "seo" }),
     defineField({

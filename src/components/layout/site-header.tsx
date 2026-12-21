@@ -3,6 +3,7 @@ import { mainNav } from "@/config/navigation";
 import { Container } from "@/components/ui/container";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
+import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader({ siteName }: { siteName: string }) {
   return (
@@ -17,8 +18,11 @@ export function SiteHeader({ siteName }: { siteName: string }) {
         <Link href="/" className="font-semibold tracking-tight">
           {siteName}
         </Link>
-        <DesktopNav items={mainNav} />
-        <MobileNav items={mainNav} />
+        <div className="flex items-center gap-2">
+          <DesktopNav items={mainNav} />
+          <MobileNav items={mainNav} />
+          <ThemeToggle />
+        </div>
       </Container>
     </header>
   );
