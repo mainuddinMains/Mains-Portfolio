@@ -8,7 +8,7 @@ export const CONTENT_TYPES = [
   "research",
   "experience",
   "conference",
-  "skill",
+  "skillGroup",
   "education",
   "hobby",
   "activity",

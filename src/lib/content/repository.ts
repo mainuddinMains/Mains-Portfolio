@@ -8,7 +8,7 @@ import type {
   Project,
   Research,
   SiteSettings,
-  Skill,
+  SkillGroup,
   TechNote,
 } from "@/domain/content";
 
@@ -30,7 +30,7 @@ export interface ContentRepository {
   getConferences(): Promise<Conference[]>;
   getConferenceBySlug(slug: string): Promise<Conference | null>;
 
-  getSkills(): Promise<Skill[]>;
+  getSkillGroups(): Promise<SkillGroup[]>;
   getEducation(): Promise<Education[]>;
   getHobbies(): Promise<Hobby[]>;
 

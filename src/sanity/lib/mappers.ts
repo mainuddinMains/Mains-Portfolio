@@ -12,6 +12,8 @@ import type {
   ProjectFocus,
   Research,
   SiteSettings,
+  SkillGroup,
+  SkillItem,
   TechNote,
   VideoEmbed,
 } from "@/domain/content";
@@ -109,6 +111,13 @@ export function mapCommunityRole(raw: any): CommunityRole {
     summary: opt(raw.summary),
     impact: opt(raw.impact),
   };
+}
+
+export function mapSkillGroup(raw: any): SkillGroup {
+  const skills: SkillItem[] = (Array.isArray(raw.skills) ? raw.skills : [])
+    .filter((s: any) => typeof s?.name === "string" && s.name.trim() !== "")
+    .map((s: any) => ({ name: s.name.trim(), usedFor: opt(s.usedFor) }));
+  return { id: raw.id, title: raw.title ?? "", skills };
 }
 
 export function mapTechNote(raw: any): TechNote {
@@ -245,7 +254,7 @@ export function mapSiteSettings(raw: any): SiteSettings {
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-/** Strips nulls from simple flat documents (experience, education, skills). */
+/** Strips nulls from simple flat documents (experience, education). */
 export function stripNulls<T>(raw: Record<string, unknown>, arrayKeys: string[] = []): T {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(raw)) {

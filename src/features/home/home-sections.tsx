@@ -5,10 +5,10 @@ import type {
   Conference,
   Experience,
   Research,
-  Skill,
+  SkillGroup,
   TechNote,
 } from "@/domain/content";
-import { groupSkills } from "@/features/about/about-sections";
+import { SkillGroupList } from "@/features/about/about-sections";
 import { ActivityBadge } from "@/features/activities/activity-badge";
 import { activityKindLabel } from "@/features/activities/labels";
 import { formatDateRange, formatMonthYear } from "@/lib/utils/date";
@@ -106,33 +106,11 @@ export function ResearchAndConferences({
   );
 }
 
-const skillLabel: Record<string, string> = {
-  language: "Languages",
-  framework: "Frameworks",
-  ml: "AI / ML",
-  hpc: "HPC",
-  cloud: "Cloud & DevOps",
-  database: "Databases",
-  tool: "Tools",
-  other: "Other",
-};
-
-export function SkillsCompact({ skills }: { skills: Skill[] }) {
-  const groups = groupSkills(skills);
+export function SkillsCompact({ groups }: { groups: SkillGroup[] }) {
   if (groups.length === 0) return null;
   return (
     <HomeSection title="Skills">
-      <dl className="flex flex-col gap-2">
-        {groups.map(([category, names]) => (
-          <div
-            key={category}
-            className="flex flex-wrap gap-x-4 text-[15px] leading-relaxed text-body"
-          >
-            <dt className="min-w-36 font-semibold text-foreground">{skillLabel[category]}</dt>
-            <dd>{names.join(", ")}</dd>
-          </div>
-        ))}
-      </dl>
+      <SkillGroupList groups={groups} />
     </HomeSection>
   );
 }

@@ -56,9 +56,9 @@ export async function getConferenceBySlug(slug: string) {
   return repository.getConferenceBySlug(slug);
 }
 
-export async function getSkills() {
-  cache("skill");
-  return repository.getSkills();
+export async function getSkillGroups() {
+  cache("skillGroup");
+  return repository.getSkillGroups();
 }
 
 export async function getEducation() {
