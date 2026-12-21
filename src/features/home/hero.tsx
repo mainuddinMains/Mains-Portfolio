@@ -37,7 +37,7 @@ export function Hero({ settings, education }: { settings: SiteSettings; educatio
             </div>
           )}
           <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1.5">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{settings.name}</h1>
+            <h1 className="text-4xl font-bold tracking-tight sm:text-[2.75rem]">{settings.name}</h1>
             <p className="text-xl font-semibold text-accent-text">{settings.headline}</p>
             {badge && (
               <p className="mt-1.5 inline-flex max-w-full items-center gap-2 self-start rounded-full border border-accent px-3.5 py-1.5 text-sm font-semibold text-accent-text">
