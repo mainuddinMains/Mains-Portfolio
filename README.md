@@ -121,19 +121,51 @@ router cache until it reloads. To set up the webhook:
 
 ## Content model
 
-| Type           | Purpose                                       | Media support                                         |
-| -------------- | --------------------------------------------- | ----------------------------------------------------- |
-| `siteSettings` | Singleton: name, bio, social, SEO, résumé PDF | Avatar                                                |
-| `project`      | Software projects                             | Cover, photo gallery, multiple YouTube videos         |
-| `research`     | AI/ML and HPC research, publications          | Cover, photo gallery, multiple YouTube videos         |
-| `experience`   | Jobs, internships, research positions         | Logo                                                  |
-| `conference`   | Conferences attended or presented             | Cover, gallery with captions, multiple YouTube videos |
-| `skill`        | Skills grouped by category                    | –                                                     |
-| `education`    | Degrees                                       | Logo                                                  |
-| `hobby`        | Hobbies                                       | Image, photo gallery                                  |
+| Type            | Purpose                                                                                                                            | Media support                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `siteSettings`  | Singleton: name, bio, social, SEO, résumé PDF, open-to-work badge, location and map position, header animation link, button labels | Avatar                                                               |
+| `project`       | Software projects, with my part, result, focus (SWE / AI-ML / RSE), live demo and code links. Drag to reorder in Studio            | Cover, cover animation (MP4), photo gallery, multiple YouTube videos |
+| `research`      | AI/ML and HPC research, publications                                                                                               | Cover, photo gallery, multiple YouTube videos                        |
+| `experience`    | Jobs, internships, research positions                                                                                              | Logo                                                                 |
+| `conference`    | Conferences attended or presented                                                                                                  | Cover, gallery with captions, multiple YouTube videos                |
+| `skill`         | Skills grouped by category                                                                                                         | –                                                                    |
+| `education`     | Degrees (the newest one appears in the homepage header with GPA)                                                                   | Logo                                                                 |
+| `hobby`         | Hobbies                                                                                                                            | Image, photo gallery                                                 |
+| `activity`      | Short LinkedIn-style posts: workshops, meetups, events (Upcoming / Past from the date)                                             | Photo                                                                |
+| `communityRole` | Community involvement: open source, mentoring, volunteering                                                                        | –                                                                    |
+| `techNote`      | Short notes on industry or research news; only published with "My take"                                                            | –                                                                    |
 
 Reusable objects: `accessibleImage` (alt text), `galleryImage` (alt + caption), `youtubeVideo`
 (URL validated as YouTube), `link`, `richText` (Portable Text with inline images and videos).
+
+### Things you can change in Studio without code
+
+- **Open to work badge:** Site settings → Profile. Switch it off once you have a job, or edit the text.
+- **Location and map:** Site settings → Profile. Type your city, plus its rough latitude and
+  longitude for the map. Only the city is shown, never a live location.
+- **Header animation link:** Site settings → Profile → "Project the header animation links to".
+- **Button labels:** Site settings → Button labels (Live demo, Case study, Code, Watch on YouTube,
+  Résumé, View résumé, Download PDF). Leave a field empty to keep the default.
+- **Project order:** Projects (drag to reorder). Drag projects up or down; the site follows that
+  order. The first time, drag each project once so it gets a saved position.
+- **Project card media:** a YouTube video shows a play button on the card; otherwise a cover
+  animation (MP4) loops; otherwise the cover image shows. Links only appear when filled in.
+- **Empty sections hide:** Community involvement, Activities and Tech notes only show once
+  something is published.
+
+## Contact form
+
+The email icon in the header opens two options: copy the address, or send a message from an
+on-page form. "Ask for references" in the footer opens the same form. Messages go through
+`/api/contact` to [Resend](https://resend.com) and arrive with the sender's address as reply-to.
+
+1. Create a free Resend account and an API key.
+2. In Vercel (and `.env.local`), set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (your inbox).
+   Optionally set `CONTACT_FROM_EMAIL` to a sender on a domain you verified in Resend; it
+   defaults to Resend's test sender.
+3. Without these variables the form shows a friendly error and visitors can still copy the
+   email address. The endpoint validates input, has a hidden honeypot field for bots, and limits
+   each visitor to 5 messages per 10 minutes.
 
 ## Architecture
 
@@ -213,7 +245,8 @@ by default. To build against real content, set `NEXT_PUBLIC_SANITY_PROJECT_ID` a
 2. Add environment variables (Project → Settings → Environment Variables):
    `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SITE_URL`, and
    optionally `NEXT_PUBLIC_SANITY_API_VERSION` (defaults to `2025-10-01`, see `src/sanity/env.ts`),
-   `SANITY_REVALIDATE_SECRET` and `SANITY_API_READ_TOKEN`.
+   `SANITY_REVALIDATE_SECRET`, `SANITY_API_READ_TOKEN`, and for the contact form `RESEND_API_KEY`,
+   `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`.
 3. Add the production URL to Sanity CORS origins (with credentials).
 4. Optionally configure the revalidation webhook (see above).
 
