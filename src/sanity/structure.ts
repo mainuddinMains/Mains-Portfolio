@@ -3,9 +3,9 @@ import type { StructureResolver } from "sanity/structure";
 import { singletonTypes } from "./schemas";
 
 /** Document types with a drag-to-reorder list instead of the default list. */
-const orderableTypes = new Set<string>(["project"]);
+const orderableTypes = new Set<string>(["project", "skillGroup"]);
 
-/** Studio sidebar: site settings as a singleton, projects (drag to reorder), then the rest. */
+/** Studio sidebar: site settings as a singleton, projects and skills (drag to reorder), then the rest. */
 export const structure: StructureResolver = (S, context) =>
   S.list()
     .title("Content")
@@ -18,6 +18,12 @@ export const structure: StructureResolver = (S, context) =>
       orderableDocumentListDeskItem({
         type: "project",
         title: "Projects (drag to reorder)",
+        S,
+        context,
+      }),
+      orderableDocumentListDeskItem({
+        type: "skillGroup",
+        title: "Skills (drag to reorder)",
         S,
         context,
       }),

@@ -7,6 +7,7 @@ import {
   mapLinks,
   mapProject,
   mapSiteSettings,
+  mapSkillGroup,
   mapVideos,
   stripNulls,
 } from "./mappers";
@@ -160,6 +161,34 @@ describe("new content types", () => {
     expect(mapTechNote({ id: "n", source: "arXiv", take: "t", aiAssisted: null }).aiAssisted).toBe(
       true,
     );
+  });
+});
+
+describe("mapSkillGroup", () => {
+  it("keeps named skills and drops a missing note", () => {
+    expect(
+      mapSkillGroup({
+        id: "g",
+        title: "AI / ML",
+        skills: [
+          { name: "PyTorch", usedFor: "BAIO models" },
+          { name: " " },
+          null,
+          { name: "RAG", usedFor: null },
+        ],
+      }),
+    ).toEqual({
+      id: "g",
+      title: "AI / ML",
+      skills: [
+        { name: "PyTorch", usedFor: "BAIO models" },
+        { name: "RAG", usedFor: undefined },
+      ],
+    });
+  });
+
+  it("defaults missing skills to an empty list", () => {
+    expect(mapSkillGroup({ id: "g", title: "Tools" }).skills).toEqual([]);
   });
 });
 

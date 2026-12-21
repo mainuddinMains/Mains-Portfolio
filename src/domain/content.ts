@@ -128,15 +128,17 @@ export interface Conference {
   videos: VideoEmbed[];
 }
 
-export type SkillCategory =
-  "language" | "framework" | "ml" | "hpc" | "cloud" | "database" | "tool" | "other";
-
-export interface Skill {
-  id: string;
+export interface SkillItem {
   name: string;
-  category: SkillCategory;
-  /** 1 (familiar) – 5 (expert) */
-  proficiency?: number;
+  /** One short line on how this skill was used, for recruiters. */
+  usedFor?: string;
+}
+
+/** A skill category with its skills, e.g. "AI / ML": PyTorch, scikit-learn. */
+export interface SkillGroup {
+  id: string;
+  title: string;
+  skills: SkillItem[];
 }
 
 export interface Education {
