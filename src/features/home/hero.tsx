@@ -36,7 +36,7 @@ export function Hero({ settings, education }: { settings: SiteSettings; educatio
               {initials}
             </div>
           )}
-          <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1.5">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{settings.name}</h1>
             <p className="text-xl font-semibold text-accent-text">{settings.headline}</p>
             {badge && (
