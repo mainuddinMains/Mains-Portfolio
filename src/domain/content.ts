@@ -145,7 +145,7 @@ export interface Education {
   degree: string;
   field?: string;
   location?: string;
-  startDate: string;
+  startDate?: string;
   endDate?: string;
   gpa?: string;
   highlights: string[];

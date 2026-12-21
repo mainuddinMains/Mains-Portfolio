@@ -101,7 +101,8 @@ export const skillsQuery = defineQuery(
   }`,
 );
 
-export const educationQuery = defineQuery(`*[_type == "education"] | order(startDate desc){
+export const educationQuery =
+  defineQuery(`*[_type == "education"] | order(coalesce(endDate, startDate) desc){
   "id": _id, institution, degree, field, location, startDate, endDate, gpa, highlights,
   "logo": logo${image}
 }`);
