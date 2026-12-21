@@ -238,6 +238,7 @@ export function mapSiteSettings(raw: any): SiteSettings {
     heroProjectSlug: opt(raw.heroProjectSlug),
     labels: mapLabels(raw.labels),
     avatar: mapImage(raw.avatar),
+    coverImage: mapImage(raw.coverImage),
     resumeUrl: opt(raw.resumeUrl),
     social: {
       github: opt(social.github),

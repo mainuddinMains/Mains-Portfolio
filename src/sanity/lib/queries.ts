@@ -64,6 +64,7 @@ export const siteSettingsQuery = defineQuery(`*[_id == "siteSettings"][0]{
   name, headline, bio, location, mapPoint, openToWork, labels,
   "heroProjectSlug": heroProject->slug.current,
   "avatar": avatar${image},
+  "coverImage": coverImage${image},
   "resumeUrl": resume.asset->url,
   social, seoTitle, seoDescription
 }`);
