@@ -21,10 +21,11 @@ export function CityMap({ point, label }: { point: MapPoint; label: string }) {
         center: [point.lat, point.lng],
         zoom: 10,
         // Zoom buttons and dragging on; scroll-wheel zoom off so scrolling the page never gets stuck on the map.
-        zoomControl: true,
+        zoomControl: false,
         scrollWheelZoom: false,
         attributionControl: false,
       });
+      L.control.zoom({ position: "topright" }).addTo(map);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
       // Use the site's theme colours so the pin matches light and dark mode.
       const css = getComputedStyle(document.documentElement);
