@@ -21,7 +21,7 @@ export const education = defineType({
     }),
     defineField({ name: "field", title: "Field of study", type: "string" }),
     defineField({ name: "location", title: "Location", type: "string" }),
-    startDateField(true),
+    startDateField(),
     endDateField("Leave empty if in progress, or set the expected graduation date."),
     defineField({ name: "gpa", title: "GPA", type: "string" }),
     defineField({
