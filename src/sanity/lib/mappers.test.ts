@@ -162,3 +162,16 @@ describe("new content types", () => {
     );
   });
 });
+
+describe("site settings cover photo", () => {
+  it("maps a cover photo when set and leaves it out otherwise", () => {
+    const cover = {
+      url: "https://cdn.sanity.io/x.jpg",
+      alt: "City skyline",
+      width: 2400,
+      height: 500,
+    };
+    expect(mapSiteSettings({ name: "M", coverImage: cover }).coverImage?.url).toBe(cover.url);
+    expect(mapSiteSettings({ name: "M" }).coverImage).toBeUndefined();
+  });
+});

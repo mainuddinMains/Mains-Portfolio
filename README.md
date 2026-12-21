@@ -123,7 +123,7 @@ router cache until it reloads. To set up the webhook:
 
 | Type            | Purpose                                                                                                                            | Media support                                                        |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `siteSettings`  | Singleton: name, bio, social, SEO, résumé PDF, open-to-work badge, location and map position, header animation link, button labels | Avatar                                                               |
+| `siteSettings`  | Singleton: name, bio, social, SEO, résumé PDF, open-to-work badge, location and map position, header animation link, button labels | Avatar, cover photo                                                  |
 | `project`       | Software projects, with my part, result, focus (SWE / AI-ML / RSE), live demo and code links. Drag to reorder in Studio            | Cover, cover animation (MP4), photo gallery, multiple YouTube videos |
 | `research`      | AI/ML and HPC research, publications                                                                                               | Cover, photo gallery, multiple YouTube videos                        |
 | `experience`    | Jobs, internships, research positions                                                                                              | Logo                                                                 |
@@ -143,6 +143,8 @@ Reusable objects: `accessibleImage` (alt text), `galleryImage` (alt + caption), 
 - **Open to work badge:** Site settings → Profile. Switch it off once you have a job, or edit the text.
 - **Location and map:** Site settings → Profile. Type your city, plus its rough latitude and
   longitude for the map. Only the city is shown, never a live location.
+- **Cover photo:** Site settings → Profile → "Cover photo (optional)". A wide image shows as a
+  thin banner above your name, and your photo overlaps its lower edge. Leave it empty to hide it.
 - **Header animation link:** Site settings → Profile → "Project the header animation links to".
 - **Button labels:** Site settings → Button labels (Live demo, Case study, Code, Watch on YouTube,
   Résumé, View résumé, Download PDF). Leave a field empty to keep the default.

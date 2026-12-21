@@ -195,6 +195,8 @@ export interface SiteSettings {
   heroProjectSlug?: string;
   labels: ActionLabels;
   avatar?: ImageAsset;
+  /** Optional wide banner shown above the homepage header. */
+  coverImage?: ImageAsset;
   resumeUrl?: string;
   social: SocialLinks;
   seo: {

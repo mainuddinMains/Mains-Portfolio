@@ -74,6 +74,14 @@ export const siteSettings = defineType({
       group: "profile",
     }),
     defineField({ name: "avatar", title: "Avatar", type: "accessibleImage", group: "profile" }),
+    defineField({
+      name: "coverImage",
+      title: "Cover photo (optional)",
+      type: "accessibleImage",
+      group: "profile",
+      description:
+        "A wide image shown as a thin banner across the top of the homepage, above your name. Leave empty to hide it.",
+    }),
     defineField({ name: "resume", title: "Résumé (PDF)", type: "file", group: "profile" }),
     defineField({
       name: "social",

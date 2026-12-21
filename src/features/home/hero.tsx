@@ -9,29 +9,42 @@ const iconLink =
   "flex size-11 items-center justify-center rounded-lg border border-border text-foreground hover:bg-surface";
 
 export function Hero({ settings, education }: { settings: SiteSettings; education?: Education }) {
-  const { social, labels } = settings;
+  const { social, labels, coverImage } = settings;
   const badge = settings.openToWork?.enabled && settings.openToWork.text;
   const initials = settings.name
     .split(/\s+/)
     .map((p) => p[0])
     .join("")
     .slice(0, 2);
+  // With a cover photo, pull the photo up so it overlaps the banner's lower edge.
+  const overlap = coverImage ? "-mt-20 ml-4 ring-4 ring-background sm:-mt-28 sm:ml-6" : "";
 
   return (
     <section className="@container flex flex-wrap items-start gap-x-8 gap-y-6 border-b border-border pb-12">
+      {coverImage && (
+        // Thin banner above the name; the photo overlaps its lower edge, LinkedIn-style.
+        <div className="h-32 w-full basis-full overflow-hidden rounded-2xl bg-surface sm:h-44">
+          <CmsImage
+            image={coverImage}
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            priority
+            className="size-full object-cover"
+          />
+        </div>
+      )}
       <div className="flex min-w-0 flex-[1_1_600px] flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-5">
+        <div className={`flex flex-wrap gap-5 ${coverImage ? "items-end" : "items-center"}`}>
           {settings.avatar ? (
             <CmsImage
               image={settings.avatar}
               sizes="(min-width: 640px) 240px, 160px"
               priority
-              className="size-40 shrink-0 rounded-full object-cover sm:size-60"
+              className={`size-40 shrink-0 rounded-full object-cover sm:size-60 ${overlap}`}
             />
           ) : (
             <div
               aria-hidden="true"
-              className="flex size-40 shrink-0 items-center justify-center rounded-full bg-surface text-4xl font-bold text-muted sm:size-60"
+              className={`flex size-40 shrink-0 items-center justify-center rounded-full bg-surface text-4xl font-bold text-muted sm:size-60 ${overlap}`}
             >
               {initials}
             </div>
@@ -118,7 +131,10 @@ export function Hero({ settings, education }: { settings: SiteSettings; educatio
         </div>
       </div>
       {/* Right column: decorative animation and city map. Hidden on narrow screens. */}
-      <div className="hidden min-w-0 flex-[0_1_300px] flex-col gap-12 lg:ml-auto lg:flex">
+      {/* With a cover photo, the animation and map card sit a little closer together under the banner. */}
+      <div
+        className={`hidden min-w-0 flex-[0_1_300px] flex-col lg:ml-auto lg:flex ${coverImage ? "gap-8" : "gap-12"}`}
+      >
         <PufAnimation
           href={settings.heroProjectSlug ? `/projects/${settings.heroProjectSlug}` : undefined}
         />
