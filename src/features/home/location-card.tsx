@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MapPoint } from "@/domain/content";
+import { CityMap } from "./city-map";
 
 /**
- * City-level map card. The real map (OpenStreetMap) loads only once the card
+ * City-level map card. The real map (OpenStreetMap tiles) loads only once the card
  * scrolls into view, so it never slows the first paint.
  */
 export function LocationCard({ location, point }: { location: string; point?: MapPoint }) {
@@ -26,21 +27,11 @@ export function LocationCard({ location, point }: { location: string; point?: Ma
     return () => observer.disconnect();
   }, [point]);
 
-  const d = 0.08;
-  const src = point
-    ? `https://www.openstreetmap.org/export/embed.html?bbox=${point.lng - d * 1.6}%2C${point.lat - d}%2C${point.lng + d * 1.6}%2C${point.lat + d}&layer=mapnik&marker=${point.lat}%2C${point.lng}`
-    : undefined;
-
   return (
     <div ref={ref} className="overflow-hidden rounded-2xl border border-border bg-card">
       <div className="relative aspect-[280/110] bg-surface">
-        {src && visible ? (
-          <iframe
-            src={src}
-            title={`Map of ${location}`}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full border-0"
-          />
+        {point && visible ? (
+          <CityMap point={point} label={location} />
         ) : (
           <svg viewBox="0 0 280 110" className="absolute inset-0 h-full w-full" aria-hidden="true">
             <g stroke="var(--border)" strokeWidth="1.5">
