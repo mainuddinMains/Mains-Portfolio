@@ -1,0 +1,220 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import type { ActionLabels, Project, ProjectFocus } from "@/domain/content";
+import { CmsImage } from "@/components/media/cms-image";
+import { youTubeEmbedUrl } from "@/lib/utils/youtube";
+
+const filters: { key: "all" | ProjectFocus; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "swe", label: "SWE" },
+  { key: "ai", label: "AI / ML" },
+  { key: "rse", label: "Research SW" },
+];
+
+const focusLabel: Record<ProjectFocus, string> = {
+  swe: "SWE",
+  ai: "AI / ML",
+  rse: "Research SW",
+};
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+/** Card media: YouTube video (click to play) → looping cover animation → cover image. */
+function CardMedia({ project }: { project: Project }) {
+  const video = project.videos.find((v) => v.youtubeId);
+  const [playing, setPlaying] = useState(false);
+  const clip = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    // Respect reduced motion: don't autoplay the looping clip.
+    if (clip.current && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      clip.current.pause();
+    }
+  }, []);
+
+  const box = "relative aspect-video w-full overflow-hidden rounded-xl bg-surface";
+
+  if (video?.youtubeId) {
+    if (playing) {
+      return (
+        <div className={box}>
+          <iframe
+            src={`${youTubeEmbedUrl(video.youtubeId)}?autoplay=1`}
+            title={video.title || `${project.title} demo`}
+            className="absolute inset-0 h-full w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      );
+    }
+    return (
+      <button
+        type="button"
+        onClick={() => setPlaying(true)}
+        aria-label={`Play ${project.title} demo video`}
+        className={`${box} group cursor-pointer`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- YouTube thumbnail, loaded lazily */}
+        <img
+          src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="flex size-16 items-center justify-center rounded-full bg-accent shadow-lg transition group-hover:scale-105">
+            <svg
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="var(--on-accent)"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </span>
+        <span className="absolute right-2.5 bottom-2.5 rounded-md bg-black/65 px-2 py-0.5 text-xs font-semibold text-white">
+          Demo
+        </span>
+      </button>
+    );
+  }
+
+  if (project.coverAnimationUrl) {
+    return (
+      <div className={box}>
+        <video
+          ref={clip}
+          src={project.coverAnimationUrl}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label={`${project.title} preview`}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  if (project.coverImage) {
+    return (
+      <CmsImage
+        image={project.coverImage}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        className="aspect-video w-full rounded-xl object-cover"
+      />
+    );
+  }
+  return null;
+}
+
+function ProjectCard({ project, labels }: { project: Project; labels: ActionLabels }) {
+  const video = project.videos.find((v) => v.youtubeId);
+  return (
+    <article className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <CardMedia project={project} />
+      {project.focus.length > 0 && (
+        <p className="text-xs font-semibold tracking-wider text-accent-text uppercase">
+          {project.focus.map((f) => focusLabel[f]).join(" · ")}
+        </p>
+      )}
+      <h3 className="text-xl font-semibold">
+        <Link href={`/projects/${project.slug}`} className="hover:underline">
+          {project.title}
+        </Link>
+      </h3>
+      <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
+      {project.role && (
+        <p className="text-sm leading-relaxed text-body">
+          <span className="font-semibold text-foreground">My part:</span> {project.role}
+        </p>
+      )}
+      {project.result && (
+        <p className="text-sm leading-relaxed text-body">
+          <span className="font-semibold text-foreground">Result:</span> {project.result}
+        </p>
+      )}
+      {project.techStack.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5">
+          {project.techStack.map((t) => (
+            <li
+              key={t}
+              className="rounded-md bg-surface px-2.5 py-1 font-mono text-xs text-accent-text"
+            >
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-auto flex flex-wrap items-center gap-x-3.5 gap-y-2 pt-1 text-sm font-medium">
+        {project.liveDemoUrl && (
+          <a
+            href={project.liveDemoUrl}
+            {...ext}
+            className="rounded-md bg-accent px-3 py-1.5 font-semibold text-on-accent hover:opacity-90"
+          >
+            {labels.liveDemo} ↗
+          </a>
+        )}
+        <Link href={`/projects/${project.slug}`} className="text-accent-text hover:underline">
+          {labels.caseStudy}
+        </Link>
+        {project.codeUrl && (
+          <a href={project.codeUrl} {...ext} className="text-accent-text hover:underline">
+            {labels.code}
+          </a>
+        )}
+        {video && (
+          <a href={video.url} {...ext} className="text-accent-text hover:underline">
+            {labels.watchOnYouTube} ↗
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function ProjectShowcase({
+  projects,
+  labels,
+}: {
+  projects: Project[];
+  labels: ActionLabels;
+}) {
+  const [filter, setFilter] = useState<"all" | ProjectFocus>("all");
+  const available = filters.filter(
+    (f) => f.key === "all" || projects.some((p) => p.focus.includes(f.key as ProjectFocus)),
+  );
+  const shown = projects.filter((p) => filter === "all" || p.focus.includes(filter));
+
+  return (
+    <div className="flex flex-col gap-5">
+      {available.length > 1 && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {available.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              onClick={() => setFilter(f.key)}
+              aria-pressed={filter === f.key}
+              className="min-h-9 rounded-full border border-border px-3.5 text-sm font-medium text-body aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((p) => (
+          <ProjectCard key={p.id} project={p} labels={labels} />
+        ))}
+      </div>
+    </div>
+  );
+}

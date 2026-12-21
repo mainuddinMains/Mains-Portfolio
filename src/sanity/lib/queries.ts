@@ -33,7 +33,8 @@ const media = /* groq */ `
 const projectFields = /* groq */ `
   "id": _id,
   "slug": slug.current,
-  title, summary, ${body}, techStack,
+  title, summary, role, result, focus, liveDemoUrl, codeUrl, ${body}, techStack,
+  "coverAnimationUrl": coverAnimation.asset->url,
   "links": links[]{ label, url },
   startDate, endDate,
   "featured": coalesce(featured, false),
@@ -60,14 +61,15 @@ const conferenceFields = /* groq */ `
 const listOrder = /* groq */ `order(coalesce(order, 9999) asc, startDate desc)`;
 
 export const siteSettingsQuery = defineQuery(`*[_id == "siteSettings"][0]{
-  name, headline, bio, location,
+  name, headline, bio, location, mapPoint, openToWork, labels,
+  "heroProjectSlug": heroProject->slug.current,
   "avatar": avatar${image},
   "resumeUrl": resume.asset->url,
   social, seoTitle, seoDescription
 }`);
 
 export const projectsQuery = defineQuery(
-  `*[_type == "project" && defined(slug.current) && (!$featuredOnly || featured == true)] | ${listOrder}{${projectFields}}`,
+  `*[_type == "project" && defined(slug.current) && (!$featuredOnly || featured == true)] | order(orderRank asc, coalesce(order, 9999) asc, startDate desc){${projectFields}}`,
 );
 export const projectBySlugQuery = defineQuery(
   `*[_type == "project" && slug.current == $slug][0]{${projectFields}}`,
@@ -110,3 +112,21 @@ export const hobbiesQuery =
   "image": image${image},
   "gallery": gallery[defined(asset)]${galleryImage}
 }`);
+
+export const activitiesQuery =
+  defineQuery(`*[_type == "activity" && defined(date)] | order(date desc){
+  "id": _id, kind, title, date, location, post, link,
+  "image": image${image}
+}`);
+
+export const communityRolesQuery = defineQuery(
+  `*[_type == "communityRole"] | order(coalesce(order, 9999) asc, startDate desc){
+    "id": _id, kind, role, organization, startDate, endDate, summary, impact
+  }`,
+);
+
+export const techNotesQuery = defineQuery(
+  `*[_type == "techNote" && defined(take) && defined(date)] | order(date desc){
+    "id": _id, source, title, date, summary, take, url, aiAssisted
+  }`,
+);

@@ -35,11 +35,23 @@ export interface ExternalLink {
 /** Portable rich text is kept opaque so the UI layer chooses a renderer. */
 export type RichText = unknown[];
 
+/** Which kind of role a project is most relevant to (homepage filters). */
+export type ProjectFocus = "swe" | "ai" | "rse";
+
 export interface Project {
   id: string;
   slug: string;
   title: string;
   summary: string;
+  /** What the owner personally did. */
+  role?: string;
+  /** Outcome, ideally with a number. */
+  result?: string;
+  focus: ProjectFocus[];
+  liveDemoUrl?: string;
+  codeUrl?: string;
+  /** Short silent looping clip (MP4) shown on the card when there is no video. */
+  coverAnimationUrl?: string;
   body?: RichText;
   coverImage?: ImageAsset;
   gallery: GalleryImage[];
@@ -156,11 +168,32 @@ export interface SocialLinks {
   email?: string;
 }
 
+export interface ActionLabels {
+  liveDemo: string;
+  caseStudy: string;
+  code: string;
+  watchOnYouTube: string;
+  resume: string;
+  viewResume: string;
+  downloadResume: string;
+}
+
+export interface MapPoint {
+  lat: number;
+  lng: number;
+}
+
 export interface SiteSettings {
   name: string;
   headline: string;
   bio?: string;
+  /** City-level location only, never a live position. */
   location?: string;
+  mapPoint?: MapPoint;
+  openToWork?: { enabled: boolean; text: string };
+  /** Slug of the project the hero animation links to. */
+  heroProjectSlug?: string;
+  labels: ActionLabels;
   avatar?: ImageAsset;
   resumeUrl?: string;
   social: SocialLinks;
@@ -168,4 +201,41 @@ export interface SiteSettings {
     title: string;
     description: string;
   };
+}
+
+export type ActivityKind = "workshop" | "meetup" | "conference" | "demo" | "community" | "other";
+
+/** Short LinkedIn-style post about something the owner did or will do. */
+export interface Activity {
+  id: string;
+  kind: ActivityKind;
+  title: string;
+  date: string;
+  location?: string;
+  post: string;
+  link?: string;
+  image?: ImageAsset;
+}
+
+export interface CommunityRole {
+  id: string;
+  kind: string;
+  role: string;
+  organization: string;
+  startDate?: string;
+  endDate?: string;
+  summary?: string;
+  impact?: string;
+}
+
+/** A short note on industry or research news, published only with the owner's own take. */
+export interface TechNote {
+  id: string;
+  source: string;
+  title: string;
+  date: string;
+  summary: string;
+  take: string;
+  url?: string;
+  aiAssisted: boolean;
 }

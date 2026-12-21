@@ -1,6 +1,8 @@
+import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { defineField, defineType } from "sanity";
 import {
   contentGroups,
+  httpUrlValidation,
   coverImageField,
   endDateField,
   featuredField,
@@ -20,6 +22,8 @@ export const project = defineType({
   type: "document",
   groups: contentGroups,
   fields: withDefaultGroup([
+    // Hidden rank used by the drag-to-reorder list in Studio.
+    orderRankField({ type: "project" }),
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
     slugField(),
     defineField({
@@ -29,18 +33,67 @@ export const project = defineType({
       rows: 3,
       validation: (r) => r.required().max(300),
     }),
+    defineField({
+      name: "role",
+      title: "My part",
+      type: "text",
+      rows: 2,
+      description: "What you personally built or led.",
+    }),
+    defineField({
+      name: "result",
+      title: "Result",
+      type: "string",
+      description: "The outcome, ideally with a number (e.g. cut processing time by 40%).",
+    }),
+    defineField({
+      name: "focus",
+      title: "Focus",
+      type: "array",
+      of: [{ type: "string" }],
+      options: {
+        list: [
+          { title: "Software engineering", value: "swe" },
+          { title: "AI / ML", value: "ai" },
+          { title: "Research software", value: "rse" },
+        ],
+      },
+      description: "Used by the homepage filter buttons.",
+    }),
     defineField({ name: "body", title: "Details", type: "richText" }),
     tagListField("techStack", "Tech stack"),
+    defineField({
+      name: "liveDemoUrl",
+      title: "Live demo URL",
+      type: "url",
+      validation: httpUrlValidation,
+    }),
+    defineField({
+      name: "codeUrl",
+      title: "Code (GitHub) URL",
+      type: "url",
+      validation: httpUrlValidation,
+    }),
     linksField,
     startDateField(),
     endDateField(),
     featuredField,
     orderField,
     coverImageField,
+    defineField({
+      name: "coverAnimation",
+      title: "Cover animation (MP4)",
+      type: "file",
+      group: "media",
+      options: { accept: "video/mp4" },
+      description:
+        "Optional 5–10 second silent clip. Plays on a loop on the card when there is no YouTube video.",
+    }),
     galleryField,
     videosField,
   ]),
   orderings: [
+    orderRankOrdering,
     { title: "Newest", name: "startDesc", by: [{ field: "startDate", direction: "desc" }] },
     { title: "Manual order", name: "order", by: [{ field: "order", direction: "asc" }] },
   ],

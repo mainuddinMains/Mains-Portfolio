@@ -70,3 +70,18 @@ export async function getHobbies() {
   cache("hobby");
   return repository.getHobbies();
 }
+
+export async function getActivities() {
+  cache("activity");
+  return repository.getActivities();
+}
+
+export async function getCommunityRoles() {
+  cache("communityRole");
+  return repository.getCommunityRoles();
+}
+
+export async function getTechNotes() {
+  cache("techNote");
+  return repository.getTechNotes();
+}

@@ -1,48 +1,77 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Hero } from "@/features/home/hero";
-import { ProjectGrid } from "@/features/projects/project-grid";
-import { ResearchGrid } from "@/features/research/research-grid";
-import { getProjects, getResearch, getSiteSettings } from "@/lib/content";
+import {
+  CommunitySection,
+  ExperienceList,
+  HomeSection,
+  LatestSection,
+  ResearchAndConferences,
+  SkillsCompact,
+} from "@/features/home/home-sections";
+import { ProjectShowcase } from "@/features/home/project-showcase";
+import {
+  getActivities,
+  getCommunityRoles,
+  getConferences,
+  getEducation,
+  getExperience,
+  getProjects,
+  getResearch,
+  getSiteSettings,
+  getSkills,
+  getTechNotes,
+} from "@/lib/content";
 
 export default async function HomePage() {
-  const [settings, projects, research] = await Promise.all([
+  const [
+    settings,
+    featured,
+    allProjects,
+    research,
+    experience,
+    conferences,
+    skills,
+    education,
+    community,
+    activities,
+    notes,
+  ] = await Promise.all([
     getSiteSettings(),
     getProjects(true),
-    getResearch(true),
+    getProjects(),
+    getResearch(),
+    getExperience(),
+    getConferences(),
+    getSkills(),
+    getEducation(),
+    getCommunityRoles(),
+    getActivities(),
+    getTechNotes(),
   ]);
+  const projects = featured.length > 0 ? featured : allProjects.slice(0, 6);
+  const featuredResearch = research.filter((r) => r.featured);
+  const researchItems = featuredResearch.length > 0 ? featuredResearch : research;
 
   return (
-    <Container className="space-y-16">
-      <Hero settings={settings} />
-      <HomeSection title="Featured projects" href="/projects">
-        <ProjectGrid projects={projects} />
-      </HomeSection>
-      <HomeSection title="Featured research" href="/research">
-        <ResearchGrid items={research} />
-      </HomeSection>
+    <Container>
+      <Hero settings={settings} education={education[0]} />
+      {projects.length > 0 && (
+        <HomeSection title="Featured projects" big>
+          <ProjectShowcase projects={projects} labels={settings.labels} />
+          <Link
+            href="/projects"
+            className="text-[15px] font-medium text-accent-text hover:underline"
+          >
+            All projects →
+          </Link>
+        </HomeSection>
+      )}
+      <ExperienceList items={experience} />
+      <ResearchAndConferences research={researchItems} conferences={conferences} />
+      <SkillsCompact skills={skills} />
+      <CommunitySection items={community} />
+      <LatestSection activities={activities} notes={notes} />
     </Container>
-  );
-}
-
-function HomeSection({
-  title,
-  href,
-  children,
-}: {
-  title: string;
-  href: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="space-y-6">
-      <div className="flex items-baseline justify-between">
-        <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-        <Link href={href} className="text-sm text-muted hover:text-foreground">
-          View all →
-        </Link>
-      </div>
-      {children}
-    </section>
   );
 }

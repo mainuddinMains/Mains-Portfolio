@@ -1,4 +1,5 @@
 import type { SiteSettings } from "@/domain/content";
+import { defaultLabels } from "./labels";
 import type { ContentRepository } from "./repository";
 
 /** Shown when no CMS is configured, so the site still renders. */
@@ -7,6 +8,7 @@ export const fallbackSiteSettings: SiteSettings = {
   headline: "MS Computer Science student · Software Engineer · AI/ML & HPC Researcher",
   bio: "Portfolio content has not been configured yet. Connect Sanity and add content from /studio.",
   social: {},
+  labels: defaultLabels,
   seo: {
     title: "Mainuddin — Developer & Research Portfolio",
     description:
@@ -30,4 +32,7 @@ export const fallbackRepository: ContentRepository = {
   getSkills: async () => [],
   getEducation: async () => [],
   getHobbies: async () => [],
+  getActivities: async () => [],
+  getCommunityRoles: async () => [],
+  getTechNotes: async () => [],
 };

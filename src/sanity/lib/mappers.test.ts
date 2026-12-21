@@ -115,3 +115,50 @@ describe("document mappers", () => {
     expect(out).toEqual({ id: "e1", role: "Intern", highlights: [], techStack: [] });
   });
 });
+
+describe("new content types", () => {
+  it("maps project extras and drops unknown focus values", async () => {
+    const { mapProject } = await import("./mappers");
+    const p = mapProject({
+      id: "p1",
+      slug: "x",
+      title: "X",
+      focus: ["ai", "nope", null],
+      liveDemoUrl: "https://demo.example",
+      role: null,
+    });
+    expect(p.focus).toEqual(["ai"]);
+    expect(p.liveDemoUrl).toBe("https://demo.example");
+    expect(p.role).toBeUndefined();
+  });
+
+  it("fills default button labels and keeps overrides", async () => {
+    const { mapLabels } = await import("./mappers");
+    const labels = mapLabels({ code: "Source", liveDemo: "  " });
+    expect(labels.code).toBe("Source");
+    expect(labels.liveDemo).toBe("Live demo");
+  });
+
+  it("maps site settings map point and badge", async () => {
+    const { mapSiteSettings } = await import("./mappers");
+    const s = mapSiteSettings({
+      name: "M",
+      mapPoint: { lat: 38.6, lng: -90.2 },
+      openToWork: { enabled: true, text: "Open" },
+    });
+    expect(s.mapPoint).toEqual({ lat: 38.6, lng: -90.2 });
+    expect(s.openToWork).toEqual({ enabled: true, text: "Open" });
+    expect(mapSiteSettings({ name: "M", mapPoint: { lat: null } }).mapPoint).toBeUndefined();
+  });
+
+  it("maps activities, community roles and tech notes", async () => {
+    const { mapActivity, mapCommunityRole, mapTechNote } = await import("./mappers");
+    expect(
+      mapActivity({ id: "a", kind: "weird", title: "T", date: "2027-01-01", post: "p" }).kind,
+    ).toBe("other");
+    expect(mapCommunityRole({ id: "c", role: "Lead", organization: "OSS" }).kind).toBe("Community");
+    expect(mapTechNote({ id: "n", source: "arXiv", take: "t", aiAssisted: null }).aiAssisted).toBe(
+      true,
+    );
+  });
+});
