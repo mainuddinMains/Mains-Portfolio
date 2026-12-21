@@ -1,3 +1,4 @@
+import { orderRankField, orderRankOrdering } from "@sanity/orderable-document-list";
 import { defineField, defineType } from "sanity";
 import {
   contentGroups,
@@ -21,6 +22,8 @@ export const project = defineType({
   type: "document",
   groups: contentGroups,
   fields: withDefaultGroup([
+    // Hidden rank used by the drag-to-reorder list in Studio.
+    orderRankField({ type: "project" }),
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
     slugField(),
     defineField({
@@ -90,6 +93,7 @@ export const project = defineType({
     videosField,
   ]),
   orderings: [
+    orderRankOrdering,
     { title: "Newest", name: "startDesc", by: [{ field: "startDate", direction: "desc" }] },
     { title: "Manual order", name: "order", by: [{ field: "order", direction: "asc" }] },
   ],

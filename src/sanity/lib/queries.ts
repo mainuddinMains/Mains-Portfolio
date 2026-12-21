@@ -69,7 +69,7 @@ export const siteSettingsQuery = defineQuery(`*[_id == "siteSettings"][0]{
 }`);
 
 export const projectsQuery = defineQuery(
-  `*[_type == "project" && defined(slug.current) && (!$featuredOnly || featured == true)] | ${listOrder}{${projectFields}}`,
+  `*[_type == "project" && defined(slug.current) && (!$featuredOnly || featured == true)] | order(orderRank asc, coalesce(order, 9999) asc, startDate desc){${projectFields}}`,
 );
 export const projectBySlugQuery = defineQuery(
   `*[_type == "project" && slug.current == $slug][0]{${projectFields}}`,
