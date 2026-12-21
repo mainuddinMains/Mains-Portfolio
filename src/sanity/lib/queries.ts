@@ -95,9 +95,9 @@ export const conferenceBySlugQuery = defineQuery(
   `*[_type == "conference" && slug.current == $slug][0]{${conferenceFields}}`,
 );
 
-export const skillsQuery = defineQuery(
-  `*[_type == "skill"] | order(category asc, coalesce(order, 9999) asc, name asc){
-    "id": _id, name, category, proficiency
+export const skillGroupsQuery = defineQuery(
+  `*[_type == "skillGroup" && count(skills) > 0] | order(orderRank asc, title asc){
+    "id": _id, title, "skills": skills[]{ name, usedFor }
   }`,
 );
 

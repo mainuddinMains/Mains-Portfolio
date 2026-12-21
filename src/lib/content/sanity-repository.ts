@@ -1,5 +1,5 @@
 import "server-only";
-import type { Education, Experience, Skill } from "@/domain/content";
+import type { Education, Experience } from "@/domain/content";
 import { getSanityClient } from "@/sanity/lib/client";
 import {
   mapActivity,
@@ -9,6 +9,7 @@ import {
   mapProject,
   mapResearch,
   mapSiteSettings,
+  mapSkillGroup,
   mapTechNote,
   stripNulls,
 } from "@/sanity/lib/mappers";
@@ -56,8 +57,8 @@ export const sanityRepository: ContentRepository = {
     return raw ? mapConference(raw) : null;
   },
 
-  async getSkills() {
-    return (await fetchList(q.skillsQuery)).map((r) => stripNulls<Skill>(r));
+  async getSkillGroups() {
+    return (await fetchList(q.skillGroupsQuery)).map(mapSkillGroup);
   },
   async getEducation() {
     return (await fetchList(q.educationQuery)).map((r) => stripNulls<Education>(r, ["highlights"]));

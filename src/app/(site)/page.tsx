@@ -19,7 +19,7 @@ import {
   getProjects,
   getResearch,
   getSiteSettings,
-  getSkills,
+  getSkillGroups,
   getTechNotes,
 } from "@/lib/content";
 
@@ -43,7 +43,7 @@ export default async function HomePage() {
     getResearch(),
     getExperience(),
     getConferences(),
-    getSkills(),
+    getSkillGroups(),
     getEducation(),
     getCommunityRoles(),
     getActivities(),
@@ -69,7 +69,7 @@ export default async function HomePage() {
       )}
       <ExperienceList items={experience} />
       <ResearchAndConferences research={researchItems} conferences={conferences} />
-      <SkillsCompact skills={skills} />
+      <SkillsCompact groups={skills} />
       <CommunitySection items={community} />
       <LatestSection activities={activities} notes={notes} />
     </Container>

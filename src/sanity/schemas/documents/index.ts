@@ -5,7 +5,7 @@ export { hobby } from "./hobby";
 export { project } from "./project";
 export { research } from "./research";
 export { siteSettings } from "./site-settings";
-export { skill } from "./skill";
+export { skillGroup } from "./skill-group";
 export { activity } from "./activity";
 export { communityRole } from "./community-role";
 export { techNote } from "./tech-note";
