@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeScript } from "@/components/layout/theme-script";
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
 
@@ -22,9 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Applies a theme the visitor picked earlier before first paint, so there is no flash. */
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
-
 /** Root layout: document shell only. Site chrome lives in (site)/layout.tsx so /studio stays full-screen. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -34,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
