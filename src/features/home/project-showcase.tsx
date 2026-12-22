@@ -106,7 +106,7 @@ function CardMedia({ project }: { project: Project }) {
     return (
       <CmsImage
         image={project.coverImage}
-        sizes="(min-width: 768px) 500px, 100vw"
+        sizes="(min-width: 768px) 400px, 100vw"
         className="aspect-video w-full rounded-xl object-cover"
       />
     );
@@ -148,7 +148,7 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
   return (
     <article className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:flex-row md:gap-6 md:p-5">
       {hasMedia && (
-        <div className="flex w-full shrink-0 flex-col gap-3 md:w-[44%]">
+        <div className="flex w-full shrink-0 flex-col gap-3 md:w-[34%]">
           <CardMedia project={project} />
           <div className="hidden md:block">{actions}</div>
         </div>
