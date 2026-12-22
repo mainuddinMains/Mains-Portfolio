@@ -106,7 +106,7 @@ function CardMedia({ project }: { project: Project }) {
     return (
       <CmsImage
         image={project.coverImage}
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        sizes="(min-width: 768px) 500px, 100vw"
         className="aspect-video w-full rounded-xl object-cover"
       />
     );
@@ -116,65 +116,79 @@ function CardMedia({ project }: { project: Project }) {
 
 function ProjectCard({ project, labels }: { project: Project; labels: ActionLabels }) {
   const video = project.videos.find((v) => v.youtubeId);
+  const hasMedia = Boolean(video || project.coverAnimationUrl || project.coverImage);
+  // Links sit under the picture/video on wider screens, otherwise under the details.
+  const actions = (
+    <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm font-medium">
+      {project.liveDemoUrl && (
+        <a
+          href={project.liveDemoUrl}
+          {...ext}
+          className="rounded-md bg-accent px-3 py-1.5 font-semibold text-on-accent hover:opacity-90"
+        >
+          {labels.liveDemo} ↗
+        </a>
+      )}
+      <Link href={`/projects/${project.slug}`} className="text-accent-text hover:underline">
+        {labels.caseStudy}
+      </Link>
+      {project.codeUrl && (
+        <a href={project.codeUrl} {...ext} className="text-accent-text hover:underline">
+          {labels.code}
+        </a>
+      )}
+      {video && (
+        <a href={video.url} {...ext} className="text-accent-text hover:underline">
+          {labels.watchOnYouTube} ↗
+        </a>
+      )}
+    </div>
+  );
+  // One project per row: media and links on the left, details on the right (stacked on phones).
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <CardMedia project={project} />
-      {project.focus.length > 0 && (
-        <p className="text-xs font-semibold tracking-wider text-accent-text uppercase">
-          {project.focus.map((f) => focusLabel[f]).join(" · ")}
-        </p>
+    <article className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 transition hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:flex-row md:gap-6 md:p-5">
+      {hasMedia && (
+        <div className="flex w-full shrink-0 flex-col gap-3 md:w-[44%]">
+          <CardMedia project={project} />
+          <div className="hidden md:block">{actions}</div>
+        </div>
       )}
-      <h3 className="text-xl font-semibold">
-        <Link href={`/projects/${project.slug}`} className="hover:underline">
-          {project.title}
-        </Link>
-      </h3>
-      <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
-      {project.role && (
-        <p className="text-sm leading-relaxed text-body">
-          <span className="font-semibold text-foreground">My part:</span> {project.role}
-        </p>
-      )}
-      {project.result && (
-        <p className="text-sm leading-relaxed text-body">
-          <span className="font-semibold text-foreground">Result:</span> {project.result}
-        </p>
-      )}
-      {project.techStack.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5">
-          {project.techStack.map((t) => (
-            <li
-              key={t}
-              className="rounded-md bg-surface px-2.5 py-1 font-mono text-xs text-accent-text"
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="mt-auto flex flex-wrap items-center gap-x-3.5 gap-y-2 pt-1 text-sm font-medium">
-        {project.liveDemoUrl && (
-          <a
-            href={project.liveDemoUrl}
-            {...ext}
-            className="rounded-md bg-accent px-3 py-1.5 font-semibold text-on-accent hover:opacity-90"
-          >
-            {labels.liveDemo} ↗
-          </a>
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        {project.focus.length > 0 && (
+          <p className="text-xs font-semibold tracking-wider text-accent-text uppercase">
+            {project.focus.map((f) => focusLabel[f]).join(" · ")}
+          </p>
         )}
-        <Link href={`/projects/${project.slug}`} className="text-accent-text hover:underline">
-          {labels.caseStudy}
-        </Link>
-        {project.codeUrl && (
-          <a href={project.codeUrl} {...ext} className="text-accent-text hover:underline">
-            {labels.code}
-          </a>
+        <h3 className="text-xl font-semibold">
+          <Link href={`/projects/${project.slug}`} className="hover:underline">
+            {project.title}
+          </Link>
+        </h3>
+        <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
+        {project.role && (
+          <p className="text-sm leading-relaxed text-body">
+            <span className="font-semibold text-foreground">My part:</span> {project.role}
+          </p>
         )}
-        {video && (
-          <a href={video.url} {...ext} className="text-accent-text hover:underline">
-            {labels.watchOnYouTube} ↗
-          </a>
+        {project.result && (
+          <p className="text-sm leading-relaxed text-body">
+            <span className="font-semibold text-foreground">Result:</span> {project.result}
+          </p>
         )}
+        {project.techStack.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5">
+            {project.techStack.map((t) => (
+              <li
+                key={t}
+                className="rounded-md bg-surface px-2.5 py-1 font-mono text-xs text-accent-text"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        )}
+        {/* On phones the links always come last; on wider screens they sit under the picture. */}
+        <div className={hasMedia ? "pt-1 md:hidden" : "pt-1"}>{actions}</div>
       </div>
     </article>
   );
@@ -210,7 +224,7 @@ export function ProjectShowcase({
           ))}
         </div>
       )}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex flex-col gap-5">
         {shown.map((p) => (
           <ProjectCard key={p.id} project={p} labels={labels} />
         ))}
