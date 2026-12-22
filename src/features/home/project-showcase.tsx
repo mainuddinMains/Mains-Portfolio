@@ -111,12 +111,39 @@ function CardMedia({ project }: { project: Project }) {
       />
     );
   }
+
+  if (project.liveDemoUrl) {
+    // No picture or video uploaded: show an automatic screenshot of the live demo instead.
+    // Screenshots come from WordPress's free mShots service and are cached there.
+    const shot = `https://s.wordpress.com/mshots/v1/${encodeURIComponent(project.liveDemoUrl)}?w=1280&h=720`;
+    return (
+      <a
+        href={project.liveDemoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${box} block`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- external screenshot, not a Sanity image */}
+        <img
+          src={shot}
+          alt={`Screenshot of the ${project.title} live demo`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <span className="absolute top-2.5 left-2.5 rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">
+          Live
+        </span>
+      </a>
+    );
+  }
   return null;
 }
 
 function ProjectCard({ project, labels }: { project: Project; labels: ActionLabels }) {
   const video = project.videos.find((v) => v.youtubeId);
-  const hasMedia = Boolean(video || project.coverAnimationUrl || project.coverImage);
+  const hasMedia = Boolean(
+    video || project.coverAnimationUrl || project.coverImage || project.liveDemoUrl,
+  );
   // Links sit under the picture/video on wider screens, otherwise under the details.
   const actions = (
     <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm font-medium">
