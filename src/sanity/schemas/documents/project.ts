@@ -31,7 +31,10 @@ export const project = defineType({
       title: "Summary",
       type: "text",
       rows: 3,
-      validation: (r) => r.required().max(300),
+      description: "Optional. Aim for 300 characters or fewer so it reads well on the cards.",
+      // Optional, with a gentle reminder past 300 characters; publishing is never blocked.
+      validation: (r) =>
+        r.max(300).warning("Over 300 characters. Shorter summaries read better on the cards."),
     }),
     defineField({
       name: "role",

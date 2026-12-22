@@ -6,11 +6,10 @@ type Theme = "light" | "dark";
 
 function currentTheme(): Theme {
   const picked = document.documentElement.dataset.theme;
-  if (picked === "light" || picked === "dark") return picked;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return picked === "dark" ? "dark" : "light";
 }
 
-/** Light/dark switch. Starts from the device setting, then remembers the visitor's choice. */
+/** Light/dark switch. Starts in light mode, then remembers the visitor's choice. */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null);
 
