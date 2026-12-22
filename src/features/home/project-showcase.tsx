@@ -85,8 +85,30 @@ function CardMedia({ project }: { project: Project }) {
     );
   }
 
+  // Clicking a cover picture or clip opens the live demo, or the case study if there is none.
+  const coverLink = (children: React.ReactNode) =>
+    project.liveDemoUrl ? (
+      <a
+        href={project.liveDemoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open the ${project.title} live demo`}
+        className="block"
+      >
+        {children}
+      </a>
+    ) : (
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={`Read the ${project.title} case study`}
+        className="block"
+      >
+        {children}
+      </Link>
+    );
+
   if (project.coverAnimationUrl) {
-    return (
+    return coverLink(
       <div className={box}>
         <video
           ref={clip}
@@ -98,17 +120,17 @@ function CardMedia({ project }: { project: Project }) {
           aria-label={`${project.title} preview`}
           className="absolute inset-0 h-full w-full object-cover"
         />
-      </div>
+      </div>,
     );
   }
 
   if (project.coverImage) {
-    return (
+    return coverLink(
       <CmsImage
         image={project.coverImage}
         sizes="(min-width: 768px) 400px, 100vw"
         className="aspect-video w-full rounded-xl object-cover"
-      />
+      />,
     );
   }
 
