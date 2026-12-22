@@ -21,6 +21,3 @@ export const footerNav: NavItem[] = [
   { label: "Activities", href: "/activities" },
   { label: "Tech notes", href: "/notes" },
 ];
-
-/** Public source code of this site, linked from the footer. */
-export const siteRepoUrl = "https://github.com/mainuddinMains/Mains-Portfolio";
