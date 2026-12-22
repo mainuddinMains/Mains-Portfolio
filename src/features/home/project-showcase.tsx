@@ -85,8 +85,30 @@ function CardMedia({ project }: { project: Project }) {
     );
   }
 
+  // Clicking a cover picture or clip opens the live demo, or the case study if there is none.
+  const coverLink = (children: React.ReactNode) =>
+    project.liveDemoUrl ? (
+      <a
+        href={project.liveDemoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open the ${project.title} live demo`}
+        className="block"
+      >
+        {children}
+      </a>
+    ) : (
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={`Read the ${project.title} case study`}
+        className="block"
+      >
+        {children}
+      </Link>
+    );
+
   if (project.coverAnimationUrl) {
-    return (
+    return coverLink(
       <div className={box}>
         <video
           ref={clip}
@@ -98,17 +120,17 @@ function CardMedia({ project }: { project: Project }) {
           aria-label={`${project.title} preview`}
           className="absolute inset-0 h-full w-full object-cover"
         />
-      </div>
+      </div>,
     );
   }
 
   if (project.coverImage) {
-    return (
+    return coverLink(
       <CmsImage
         image={project.coverImage}
         sizes="(min-width: 768px) 400px, 100vw"
         className="aspect-video w-full rounded-xl object-cover"
-      />
+      />,
     );
   }
 
@@ -224,9 +246,11 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
 }
 
 export function ProjectShowcase({
+  title,
   projects,
   labels,
 }: {
+  title?: string;
   projects: Project[];
   labels: ActionLabels;
 }) {
@@ -238,21 +262,25 @@ export function ProjectShowcase({
 
   return (
     <div className="flex flex-col gap-5">
-      {available.length > 1 && (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
-          {available.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              onClick={() => setFilter(f.key)}
-              aria-pressed={filter === f.key}
-              className="min-h-9 rounded-full border border-border px-3.5 text-sm font-medium text-body aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Heading and filter buttons share one line; the buttons wrap below on narrow screens. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        {title && <h2 className="text-2xl font-bold tracking-tight">{title}</h2>}
+        {available.length > 1 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            {available.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                onClick={() => setFilter(f.key)}
+                aria-pressed={filter === f.key}
+                className="min-h-9 rounded-full border border-border px-3.5 text-sm font-medium text-body aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
       <div className="flex flex-col gap-5">
         {shown.map((p) => (
           <ProjectCard key={p.id} project={p} labels={labels} />

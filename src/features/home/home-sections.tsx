@@ -21,15 +21,23 @@ const more = "text-[15px] font-medium text-accent-text hover:underline";
 export function HomeSection({
   title,
   big,
+  first,
   children,
 }: {
-  title: string;
+  /** Leave out when the content renders its own heading. */
+  title?: string;
   big?: boolean;
+  /** The first section after the header sits a little closer to it. */
+  first?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-5 border-b border-border py-12 last:border-b-0">
-      <h2 className={big ? "text-3xl font-bold tracking-tight" : sectionTitle}>{title}</h2>
+    <section
+      className={`flex flex-col gap-5 border-b border-border last:border-b-0 ${first ? "pt-8 pb-12" : "py-12"}`}
+    >
+      {title && (
+        <h2 className={big ? "text-3xl font-bold tracking-tight" : sectionTitle}>{title}</h2>
+      )}
       {children}
     </section>
   );
