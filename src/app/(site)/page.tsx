@@ -57,8 +57,8 @@ export default async function HomePage() {
     <Container>
       <Hero settings={settings} education={education[0]} />
       {projects.length > 0 && (
-        <HomeSection title="Featured projects" big>
-          <ProjectShowcase projects={projects} labels={settings.labels} />
+        <HomeSection first>
+          <ProjectShowcase title="Featured projects" projects={projects} labels={settings.labels} />
           <Link
             href="/projects"
             className="text-[15px] font-medium text-accent-text hover:underline"

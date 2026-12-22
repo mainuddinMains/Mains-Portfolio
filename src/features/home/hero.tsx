@@ -20,7 +20,7 @@ export function Hero({ settings, education }: { settings: SiteSettings; educatio
   const overlap = coverImage ? "-mt-20 ml-4 ring-4 ring-background sm:-mt-28 sm:ml-6" : "";
 
   return (
-    <section className="@container flex flex-wrap items-start gap-x-8 gap-y-6 border-b border-border pb-12">
+    <section className="@container flex flex-wrap items-start gap-x-8 gap-y-6 border-b border-border pb-8">
       {coverImage && (
         // Thin banner above the name; the photo overlaps its lower edge, LinkedIn-style.
         <div className="h-32 w-full basis-full overflow-hidden rounded-2xl bg-surface sm:h-44">
