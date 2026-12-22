@@ -50,9 +50,15 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-body {
+/* The site's colours. Skipped on /studio, which brings its own light/dark theme. */
+body:not(:has(#sanity)) {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Let the Studio follow its own (device) light/dark setting instead of the site's. */
+:root:has(#sanity) {
+  color-scheme: normal;
 }
 
 /* Minimal rich-text styles until the full design system is built. */
