@@ -13,7 +13,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const project = await getProjectBySlug((await params).slug);
-  return project ? { title: project.title, description: project.summary } : {};
+  return project ? { title: project.title, description: project.summary || undefined } : {};
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

@@ -164,7 +164,9 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
             {project.title}
           </Link>
         </h3>
-        <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
+        {project.summary && (
+          <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
+        )}
         {project.role && (
           <p className="text-sm leading-relaxed text-body">
             <span className="font-semibold text-foreground">My part:</span> {project.role}
