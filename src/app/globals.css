@@ -56,9 +56,16 @@ body:not(:has(#sanity)) {
   color: var(--foreground);
 }
 
-/* Let the Studio follow its own (device) light/dark setting instead of the site's. */
+/*
+ * The Studio follows the device's light/dark setting. Match it here too, so any Studio text
+ * that inherits the page colour (like field labels) is light on dark and dark on light.
+ */
 :root:has(#sanity) {
-  color-scheme: normal;
+  color-scheme: light dark;
+}
+body:has(#sanity) {
+  background: Canvas;
+  color: CanvasText;
 }
 
 /* Minimal rich-text styles until the full design system is built. */
