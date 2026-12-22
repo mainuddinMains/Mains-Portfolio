@@ -186,21 +186,19 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
             {project.focus.map((f) => focusLabel[f]).join(" · ")}
           </p>
         )}
-        <h3 className="text-xl font-semibold">
+        <h3 className="text-lg font-semibold">
           <Link href={`/projects/${project.slug}`} className="hover:underline">
             {project.title}
           </Link>
         </h3>
-        {project.summary && (
-          <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
-        )}
+        {project.summary && <p className="text-sm leading-relaxed text-body">{project.summary}</p>}
         {project.role && (
-          <p className="text-sm leading-relaxed text-body">
+          <p className="text-[13px] leading-relaxed text-body">
             <span className="font-semibold text-foreground">My part:</span> {project.role}
           </p>
         )}
         {project.result && (
-          <p className="text-sm leading-relaxed text-body">
+          <p className="text-[13px] leading-relaxed text-body">
             <span className="font-semibold text-foreground">Result:</span> {project.result}
           </p>
         )}
