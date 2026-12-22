@@ -16,25 +16,7 @@
   color-scheme: light;
 }
 
-/* Dark theme: follows the device unless the visitor picked a theme with the switch. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --background: #0b0f17;
-    --foreground: #e6eaf2;
-    --muted: #94a0b8;
-    --body: #c3ccdb;
-    --surface: #1a2234;
-    --card: #111723;
-    --border: #252e3f;
-    --accent: #4ade80;
-    --accent-text: #86efac;
-    --on-accent: #052e16;
-    --bad: #f87171;
-    --on-bad: #2b0a0a;
-    color-scheme: dark;
-  }
-}
-
+/* Dark theme: only when the visitor picks it with the switch. Light is the default. */
 :root[data-theme="dark"] {
   --background: #0b0f17;
   --foreground: #e6eaf2;
