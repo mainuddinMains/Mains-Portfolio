@@ -87,8 +87,8 @@ export function HobbiesSection({ items }: { items: Hobby[] }) {
                 {h.image && (
                   <CmsImage
                     image={h.image}
-                    sizes="64px"
-                    className="size-16 rounded-lg object-cover"
+                    sizes="128px"
+                    className="size-32 rounded-lg object-cover"
                   />
                 )}
                 <div>
