@@ -10,8 +10,16 @@ export const slugField = (source = "title") =>
     name: "slug",
     title: "Slug",
     type: "slug",
+    description: "The page's web address. Click Generate to make it from the title.",
     options: { source, maxLength: 96 },
-    validation: (rule) => rule.required(),
+    validation: (rule) =>
+      rule
+        .required()
+        .custom((value?: { current?: string }) =>
+          !value?.current || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.current)
+            ? true
+            : "Use lowercase words joined by hyphens, like optical-puf-key-extraction. Click Generate to fix it.",
+        ),
   });
 
 export const coverImageField = defineField({

@@ -20,6 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title: settings.seo.title,
       description: settings.seo.description,
     },
+    // Large preview card on X/Twitter too; the image itself comes from opengraph-image.tsx.
+    twitter: { card: "summary_large_image" },
   };
 }
 
