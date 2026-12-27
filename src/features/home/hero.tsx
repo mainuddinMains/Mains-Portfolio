@@ -37,14 +37,14 @@ export function Hero({ settings, education }: { settings: SiteSettings; educatio
           {settings.avatar ? (
             <CmsImage
               image={settings.avatar}
-              sizes="(min-width: 640px) 240px, 160px"
+              sizes="(min-width: 640px) 208px, 144px"
               priority
-              className={`size-40 shrink-0 rounded-full object-cover sm:size-60 ${overlap}`}
+              className={`size-36 shrink-0 rounded-full object-cover sm:size-52 ${overlap}`}
             />
           ) : (
             <div
               aria-hidden="true"
-              className={`flex size-40 shrink-0 items-center justify-center rounded-full bg-surface text-4xl font-bold text-muted sm:size-60 ${overlap}`}
+              className={`flex size-36 shrink-0 items-center justify-center rounded-full bg-surface text-4xl font-bold text-muted sm:size-52 ${overlap}`}
             >
               {initials}
             </div>
