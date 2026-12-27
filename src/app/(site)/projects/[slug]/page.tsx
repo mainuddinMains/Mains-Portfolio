@@ -9,15 +9,24 @@ export async function generateStaticParams() {
   return toSlugParams(await getProjects());
 }
 
+/** Older slugs may hold spaces or other characters that arrive URL-encoded. */
+function readSlug(raw: string) {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const project = await getProjectBySlug((await params).slug);
+  const project = await getProjectBySlug(readSlug((await params).slug));
   return project ? { title: project.title, description: project.summary || undefined } : {};
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const project = await getProjectBySlug((await params).slug);
+  const project = await getProjectBySlug(readSlug((await params).slug));
   if (!project) notFound();
 
   return (

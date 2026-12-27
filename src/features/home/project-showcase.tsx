@@ -22,6 +22,19 @@ const focusLabel: Record<ProjectFocus, string> = {
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /** Card media: YouTube video (click to play) → looping cover animation → cover image. */
+/** A project gets its own page link only when there is a write-up or gallery to show there. */
+function hasCaseStudy(project: Project) {
+  return Boolean(project.body?.length) || project.gallery.length > 0;
+}
+
+/** Where a project's title points: its case study, else its code on GitHub, else the live demo. */
+function projectHref(project: Project): { href: string; external: boolean } | undefined {
+  if (hasCaseStudy(project)) return { href: `/projects/${project.slug}`, external: false };
+  if (project.codeUrl) return { href: project.codeUrl, external: true };
+  if (project.liveDemoUrl) return { href: project.liveDemoUrl, external: true };
+  return undefined;
+}
+
 function CardMedia({ project }: { project: Project }) {
   const video = project.videos.find((v) => v.youtubeId);
   const [playing, setPlaying] = useState(false);
@@ -97,7 +110,7 @@ function CardMedia({ project }: { project: Project }) {
       >
         {children}
       </a>
-    ) : (
+    ) : hasCaseStudy(project) ? (
       <Link
         href={`/projects/${project.slug}`}
         aria-label={`Read the ${project.title} case study`}
@@ -105,6 +118,18 @@ function CardMedia({ project }: { project: Project }) {
       >
         {children}
       </Link>
+    ) : project.codeUrl ? (
+      <a
+        href={project.codeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open the ${project.title} code on GitHub`}
+        className="block"
+      >
+        {children}
+      </a>
+    ) : (
+      children
     );
 
   if (project.coverAnimationUrl) {
@@ -167,6 +192,7 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
     video || project.coverAnimationUrl || project.coverImage || project.liveDemoUrl,
   );
   // Links sit under the picture/video on wider screens, otherwise under the details.
+  const titleLink = projectHref(project);
   const actions = (
     <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm font-medium">
       {project.liveDemoUrl && (
@@ -178,9 +204,11 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
           {labels.liveDemo} ↗
         </a>
       )}
-      <Link href={`/projects/${project.slug}`} className="text-accent-text hover:underline">
-        {labels.caseStudy}
-      </Link>
+      {hasCaseStudy(project) && (
+        <Link href={`/projects/${project.slug}`} className="text-accent-text hover:underline">
+          {labels.caseStudy}
+        </Link>
+      )}
       {project.codeUrl && (
         <a href={project.codeUrl} {...ext} className="text-accent-text hover:underline">
           {labels.code}
@@ -208,21 +236,29 @@ function ProjectCard({ project, labels }: { project: Project; labels: ActionLabe
             {project.focus.map((f) => focusLabel[f]).join(" · ")}
           </p>
         )}
-        <h3 className="text-xl font-semibold">
-          <Link href={`/projects/${project.slug}`} className="hover:underline">
-            {project.title}
-          </Link>
+        <h3 className="text-lg font-semibold">
+          {titleLink ? (
+            titleLink.external ? (
+              <a href={titleLink.href} {...ext} className="hover:underline">
+                {project.title}
+              </a>
+            ) : (
+              <Link href={titleLink.href} className="hover:underline">
+                {project.title}
+              </Link>
+            )
+          ) : (
+            project.title
+          )}
         </h3>
-        {project.summary && (
-          <p className="text-[15px] leading-relaxed text-body">{project.summary}</p>
-        )}
+        {project.summary && <p className="text-sm leading-relaxed text-body">{project.summary}</p>}
         {project.role && (
-          <p className="text-sm leading-relaxed text-body">
+          <p className="text-[13px] leading-relaxed text-body">
             <span className="font-semibold text-foreground">My part:</span> {project.role}
           </p>
         )}
         {project.result && (
-          <p className="text-sm leading-relaxed text-body">
+          <p className="text-[13px] leading-relaxed text-body">
             <span className="font-semibold text-foreground">Result:</span> {project.result}
           </p>
         )}
